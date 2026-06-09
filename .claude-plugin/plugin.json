@@ -1,0 +1,9 @@
+{
+  "name": "skillyaga",
+  "version": "1.0.0",
+  "description": "Build new skills for Claude Code and OpenAI Codex. Scaffolds SKILL.md, AGENTS.md, CLAUDE.md, and reinstall instructions for any new skill.",
+  "author": {
+    "name": "Pavel Kalashnikov",
+    "email": "kalashnikovisme@gmail.com"
+  }
+}

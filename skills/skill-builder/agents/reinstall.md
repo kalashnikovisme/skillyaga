@@ -1,49 +1,42 @@
 # Reinstall Instructions
 
-Follow these steps **before marking any skill task complete**. They ensure the locally installed copy matches the repository source.
-
-Replace `skill-builder` with the actual skill name if reinstalling a different skill.
+Follow these steps **before marking any skill task complete**. They sync the locally installed plugin with the repository source.
 
 ## 1. Validate (optional)
 
-Run only if the skill-creator validation script is present:
-
 ```bash
-if [ -f ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ]; then
-  python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./skills/skill-builder
-fi
+claude plugins validate /home/pavel/projects/skillyaga
 ```
 
-## 2. Reinstall for Codex
+## 2. Reinstall for Claude Code
 
 ```bash
-rm -rf ~/.codex/skills/skill-builder
-cp -R ./skills/skill-builder ~/.codex/skills/skill-builder
+rm -rf ~/.claude/skills/skillyaga
+cp -R /home/pavel/projects/skillyaga/. ~/.claude/skills/skillyaga/
+rm -rf ~/.claude/skills/skillyaga/.git
 ```
 
-## 3. Reinstall for Claude Code
+## 3. Reinstall for Codex
 
 ```bash
-rm -rf ~/.claude/skills/skill-builder
-cp -R ./skills/skill-builder ~/.claude/skills/skill-builder
+rm -rf ~/.codex/skills/skillyaga
+cp -R /home/pavel/projects/skillyaga/. ~/.codex/skills/skillyaga/
+rm -rf ~/.codex/skills/skillyaga/.git
 ```
 
 ## 4. Verify
 
-Confirm both destinations contain the updated files:
-
 ```bash
-ls ~/.codex/skills/skill-builder/
-ls ~/.claude/skills/skill-builder/
+ls ~/.claude/skills/skillyaga/
+ls ~/.codex/skills/skillyaga/ 2>/dev/null || echo "Codex not installed"
 ```
 
-Expected output includes: `SKILL.md`, `VERSION`, `agents/`
+Expected output includes: `AGENTS.md`, `CLAUDE.md`, `skills/`, `.claude-plugin/`
 
 ---
 
 ## Notes
 
-- All commands assume Linux/macOS with standard `cp` and `rm`. No additional tools required.
-- Run from the repository root (the directory that contains `skills/`).
-- If `~/.codex/skills/` does not exist, skip the Codex steps.
-- If `~/.claude/skills/` does not exist, skip the Claude steps.
+- Run from the repository root: `/home/pavel/projects/skillyaga`
+- `cp -R <src>/. <dst>/` copies hidden directories (like `.claude-plugin`) — the trailing `/. ` is intentional
+- Skip step 3 if `~/.codex/skills/` does not exist
