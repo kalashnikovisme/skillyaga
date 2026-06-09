@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Builder"
+  short_description: "Scaffold new Claude Code / Codex skills"
+  default_prompt: "Use $skill-builder to scaffold a new skill for Claude Code and/or Codex, including AGENTS.md, CLAUDE.md, and reinstall instructions."
